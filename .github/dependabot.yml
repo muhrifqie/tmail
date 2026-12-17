@@ -1,0 +1,20 @@
+# 🤖 Dependabot: PR keamanan digabung jadi 1 per folder; update versi biasa dimatikan (limit 0).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - "/api"
+      - "/smtp"
+      - "/web"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Jakarta
+    open-pull-requests-limit: 0
+    groups:
+      keamanan:
+        applies-to: security-updates
+        patterns: ["*"]
+    commit-message:
+      prefix: "fix(deps)"
