@@ -1,11 +1,11 @@
-# TMail — Agent Handoff Brief
+# 🤝 TMail — Agent Handoff Brief
 
 Copy `PRD.md` + this file into target repo root. Implement PRD v2.0 only.
 
-## Command
+## 🎯 Command
 Implement TMail per `PRD.md` v2.0.
 
-## Stack (locked)
+## 🧱 Stack (locked)
 - SMTP: Haraka → HTTP POST `/internal/ingest` + `X-Ingest-Key`
 - API: Fastify + mailparser + Drizzle + SQLite WAL
 - Redis: rate limit + pub/sub for SSE
@@ -13,7 +13,7 @@ Implement TMail per `PRD.md` v2.0.
 - Realtime: SSE first (not Socket.io)
 - Compose: smtp + api + web + redis
 
-## MVP must
+## 🎯 MVP must
 - Random address + domain picker (`domains.json`)
 - Inbox list/detail HTML(sanitized)+plain
 - SSE push + poll fallback
@@ -22,17 +22,17 @@ Implement TMail per `PRD.md` v2.0.
 - One-page dark indigo/violet split UI
 - Only pre-generated addresses accept mail
 
-## MVP must not
+## 🎯 MVP must not
 - Custom prefix, extend TTL, attachment download
 - User accounts, outbound mail, Socket.io unless SSE blocked
 - Big component libraries
 
-## Layout
+## 📁 Layout
 ```
 tmail/{smtp,api,web,domains.json,docker-compose.yml,PRD.md}
 ```
 
-## Done when
+## 🎯 Done when
 `docker compose up` + smoke: create address → ingest sample.eml → message in GET inbox / SSE.
 
 Full detail: `PRD.md`.

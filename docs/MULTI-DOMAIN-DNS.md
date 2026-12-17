@@ -1,6 +1,8 @@
-# Multi-domain DNS — web 1, mail banyak
+# 🌐 Multi-domain DNS — web 1, mail banyak
 
-## Goal
+> DNS layout for one web domain and many mail-only domains.
+
+## 🎯 Goal
 
 - **Satu website:** `https://example.com` (inbox + admin)
 - **Banyak domain email:** domain Spaceship lain cuma buat alamat `*@domain` yang masuk VPS yang sama
@@ -16,7 +18,7 @@
        (A) 203.0.113.10              │
 ```
 
-## example.com (primary)
+## 🌐 example.com (primary)
 
 | Type | Host | Value | Wajib? |
 |------|------|-------|--------|
@@ -25,7 +27,7 @@
 | A | `mail` | `203.0.113.10` | ya (target MX bersama) |
 | MX | `@` | `mail.example.com` prio **10** | ya |
 
-## Domain ekstra (Spaceship) — mail only
+## 🌐 Domain ekstra (Spaceship) — mail only
 
 Contoh: `example-extra.com`, `example-extra.net`, domain baru.
 
@@ -49,14 +51,14 @@ Kalau Spaceship/provider nolak MX ke domain lain:
 | A | `mail` | `203.0.113.10` |
 | MX | `@` | `mail.<domain-ekstra>` prio **10** |
 
-## App side (wajib sama)
+## ⚙️ App side (wajib sama)
 
 1. Domain ada di admin TMail / `domains.json` **active**
 2. User generate alamat lewat UI example.com (bukan tebak local)
 3. `tmail-smtp` listen `:25`, `INGEST_KEY` cocok
 4. Nginx cukup `server_name example.com` — **tidak** perlu server block per domain mail
 
-## Yang salah
+## 🛠️ Yang salah
 
 | Salah | Kenapa |
 |-------|--------|
@@ -66,7 +68,7 @@ Kalau Spaceship/provider nolak MX ke domain lain:
 | Buka `http://example-extra.com` harap inbox | Inbox di **example.com** |
 | Kirim ke random@domain sebelum generate di UI | `stored:0` (anti-flood) |
 
-## Spaceship checklist domain baru
+## 🌐 Spaceship checklist domain baru
 
 1. Admin TMail → Add `nama.tld` → active
 2. Spaceship DNS domain itu → MX `@` = `mail.example.com` / 10
@@ -75,6 +77,6 @@ Kalau Spaceship/provider nolak MX ke domain lain:
 5. example.com → pilih domain → generate → kirim uji dari Gmail
 6. Inbox muncul di web utama
 
-## Deep link
+## 💡 Deep link
 
 `https://example.com/local@nama.tld` — path di **web utama**, email domain ekstra.

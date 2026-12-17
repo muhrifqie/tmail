@@ -1,4 +1,6 @@
-# TMail — Multi-Domain Temporary Mail
+# 📬 TMail — Multi-Domain Temporary Mail
+
+> Self-hosted multi-domain temporary email with a real-time one-page inbox and auto-expiry.
 
 Self-hosted **disposable / temp email**. Generate a throwaway address on one of your
 domains, receive mail in real time in a clean one-page inbox, and let it auto-expire.
@@ -24,24 +26,24 @@ No sign-up, no passwords, no outbound mail.
 
 ---
 
-## Table of contents
+## 📑 Table of contents
 
-1. [What you get](#what-you-get)
-2. [Requirements](#requirements)
-3. [Quick start (5 minutes, local dev)](#quick-start-5-minutes-local-dev)
-4. [How to use it](#how-to-use-it)
-5. [Configuration (`.env`)](#configuration-env)
-6. [Project structure](#project-structure)
-7. [HTTP API reference](#http-api-reference)
-8. [Adding / managing domains](#adding--managing-domains)
-9. [Deploying to a server (production)](#deploying-to-a-server-production)
-10. [Troubleshooting](#troubleshooting)
-11. [FAQ](#faq)
-12. [Docs index](#docs-index)
+1. [What you get](#-what-you-get)
+2. [Requirements](#-requirements)
+3. [Quick start (5 minutes, local dev)](#-quick-start-5-minutes-local-dev)
+4. [How to use it](#-how-to-use-it)
+5. [Configuration (`.env`)](#-configuration-env)
+6. [Project structure](#-project-structure)
+7. [HTTP API reference](#-http-api-reference)
+8. [Adding / managing domains](#-adding--managing-domains)
+9. [Deploying to a server (production)](#-deploying-to-a-server-production)
+10. [Troubleshooting](#-troubleshooting)
+11. [FAQ](#-faq)
+12. [Docs index](#-docs-index)
 
 ---
 
-## What you get
+## ✨ What you get
 
 - **Random address generator** — pick an active domain, get `random@yourdomain`.
 - **Live inbox** — new mail appears instantly via Server-Sent Events (SSE), with polling fallback.
@@ -53,7 +55,7 @@ No sign-up, no passwords, no outbound mail.
 
 ---
 
-## Requirements
+## 📋 Requirements
 
 | For | You need |
 |-----|----------|
@@ -65,7 +67,7 @@ You do **not** need Redis or a VPS just to try TMail locally.
 
 ---
 
-## Quick start (5 minutes, local dev)
+## 🚀 Quick start (5 minutes, local dev)
 
 ### Windows (easiest)
 
@@ -108,11 +110,11 @@ This creates an address, ingests a sample email, and asserts the message shows u
 
 > **Note (local dev):** without a real SMTP server wired to a domain, you won't receive
 > *internet* mail locally. Use `npm run smoke` or `POST /internal/ingest` (below) to
-> feed test messages in. Real inbound mail requires the [production setup](#deploying-to-a-server-production).
+> feed test messages in. Real inbound mail requires the [production setup](#-deploying-to-a-server-production).
 
 ---
 
-## How to use it
+## 💡 How to use it
 
 1. Open the UI (`http://127.0.0.1:5173`).
 2. Pick a **domain** from the dropdown (comes from `domains.json`).
@@ -123,7 +125,7 @@ This creates an address, ingests a sample email, and asserts the message shows u
 
 ---
 
-## Configuration (`.env`)
+## ⚙️ Configuration (`.env`)
 
 Copy `.env.example` to `.env` and edit. All keys have sane defaults:
 
@@ -152,7 +154,7 @@ Copy `.env.example` to `.env` and edit. All keys have sane defaults:
 
 ---
 
-## Project structure
+## 📁 Project structure
 
 ```text
 tmail/
@@ -177,7 +179,7 @@ tmail/
 
 ---
 
-## HTTP API reference
+## 🔌 HTTP API reference
 
 Base URL: `http://127.0.0.1:3100` (dev). Source of truth: `api/src/routes/`.
 
@@ -225,7 +227,7 @@ Content-Type: application/json
 
 ---
 
-## Adding / managing domains
+## 🌐 Adding / managing domains
 
 Two ways:
 
@@ -252,7 +254,7 @@ your Haraka `smtp/config/host_list` should include the active domains. See
 
 ---
 
-## Deploying to a server (production)
+## 🚢 Deploying to a server (production)
 
 Full step-by-step lives in [`docs/VPS-AGENT-GUIDE.md`](./docs/VPS-AGENT-GUIDE.md). The short version:
 
@@ -271,7 +273,7 @@ Full step-by-step lives in [`docs/VPS-AGENT-GUIDE.md`](./docs/VPS-AGENT-GUIDE.md
 
 ---
 
-## Troubleshooting
+## 🛠️ Troubleshooting
 
 | Symptom | Likely cause / fix |
 |---------|--------------------|
@@ -285,7 +287,7 @@ Full step-by-step lives in [`docs/VPS-AGENT-GUIDE.md`](./docs/VPS-AGENT-GUIDE.md
 
 ---
 
-## FAQ
+## ❓ FAQ
 
 **Can people reply to these addresses?** No — TMail is receive-only. There's no outbound mail.
 
@@ -299,7 +301,7 @@ Full step-by-step lives in [`docs/VPS-AGENT-GUIDE.md`](./docs/VPS-AGENT-GUIDE.md
 
 ---
 
-## Docs index
+## 📚 Docs index
 
 | Doc | For |
 |-----|-----|
@@ -310,6 +312,6 @@ Full step-by-step lives in [`docs/VPS-AGENT-GUIDE.md`](./docs/VPS-AGENT-GUIDE.md
 
 ---
 
-## License
+## 📄 License
 
 No license file yet — treat as all-rights-reserved unless the owner adds one.

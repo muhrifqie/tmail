@@ -1,4 +1,6 @@
-# PRD — TMail (Multi-Domain Temp Mail)
+# 📋 PRD — TMail (Multi-Domain Temp Mail)
+
+> Product requirements for a self-hosted multi-domain disposable inbox (Haraka, Fastify, SvelteKit).
 
 **Document ID:** TM-PRD-001  
 **Version:** 2.0  
@@ -9,13 +11,13 @@
 
 ---
 
-## 0. One-liner
+## 🎯 0. One-liner
 
 Disposable multi-domain inbox: user gets `random@domain`, mail hits Haraka catch-all, Fastify stores + SSE-pushes to one-page SvelteKit UI. Auto-delete after 1 hour.
 
 ---
 
-## 1. Problem & goal
+## 🎯 1. Problem & goal
 
 **Problem:** Need self-hosted temp-mail for many domains (Spaceship / any registrar). Registrar only hosts DNS; we own receive + UI.
 
@@ -30,7 +32,7 @@ Disposable multi-domain inbox: user gets `random@domain`, mail hits Haraka catch
 
 ---
 
-## 2. Non-goals (MVP)
+## 🎯 2. Non-goals (MVP)
 
 - Outbound SMTP / reply
 - User accounts, OAuth, billing
@@ -43,7 +45,7 @@ Disposable multi-domain inbox: user gets `random@domain`, mail hits Haraka catch
 
 ---
 
-## 3. Locked stack (do not renegotiate without owner)
+## 🧱 3. Locked stack (do not renegotiate without owner)
 
 | Layer | Choice | Notes |
 |-------|--------|--------|
@@ -74,7 +76,7 @@ Disposable multi-domain inbox: user gets `random@domain`, mail hits Haraka catch
 
 ---
 
-## 4. Architecture
+## 🏗️ 4. Architecture
 
 ```
                     ┌─────────────┐
@@ -105,7 +107,7 @@ Disposable multi-domain inbox: user gets `random@domain`, mail hits Haraka catch
 
 ---
 
-## 5. Project layout (canonical)
+## 📁 5. Project layout (canonical)
 
 ```
 tmail/
@@ -164,7 +166,7 @@ tmail/
 
 ---
 
-## 6. Domain config
+## ⚙️ 6. Domain config
 
 `domains.json` (example):
 
@@ -189,7 +191,7 @@ Haraka hosts all names; accept if RCPT domain ∈ active set (reloadable list sy
 
 ---
 
-## 7. Data model (Drizzle / SQLite)
+## 🗄️ 7. Data model (Drizzle / SQLite)
 
 ### `addresses`
 | Column | Type | Notes |
@@ -236,7 +238,7 @@ Index: `(address_id, received_at desc)`, unique partial `(address_id, message_id
 
 ---
 
-## 8. API contract
+## 🔌 8. API contract
 
 Base: `http://api:3000` internal, public via reverse proxy `/api/*`.
 
@@ -330,7 +332,7 @@ Alternative policy `CATCHALL_CREATE=1` later.
 
 ---
 
-## 9. Haraka plugin duties
+## 🔌 9. Haraka plugin duties
 
 1. Load active domains (file or env)
 2. `rcpt` hook: domain active? else DENY  
@@ -342,7 +344,7 @@ Max message size: **5MB** (`INBOUND_MAX_BYTES`).
 
 ---
 
-## 10. TTL worker
+## 🗄️ 10. TTL worker
 
 In Fastify `setInterval` every 60s (or Redis expiry + lazy delete):
 - `DELETE FROM messages WHERE expires_at < now`
@@ -353,7 +355,7 @@ Also filter expired on every read (defense in depth).
 
 ---
 
-## 11. Frontend UX (one page)
+## 🎨 11. Frontend UX (one page)
 
 **Inspirasi:** temp-mail.org / guerrillamail — single screen.
 
@@ -394,7 +396,7 @@ Footer: expires in mm:ss | auto-delete 1h
 
 ---
 
-## 12. Security requirements
+## 🔐 12. Security requirements
 
 | Item | Rule |
 |------|------|
@@ -409,7 +411,7 @@ Footer: expires in mm:ss | auto-delete 1h
 
 ---
 
-## 13. Env (`.env.example`)
+## ⚙️ 13. Env (`.env.example`)
 
 ```bash
 NODE_ENV=production
@@ -427,7 +429,7 @@ CORS_ORIGIN=https://tmail.example.com
 
 ---
 
-## 14. docker-compose (services)
+## 📦 14. docker-compose (services)
 
 | Service | Image/build | Ports |
 |---------|-------------|-------|
@@ -440,7 +442,7 @@ Volumes: `api-data` → SQLite file.
 
 ---
 
-## 15. Feature matrix
+## ✨ 15. Feature matrix
 
 | Feature | MVP | Later |
 |---------|-----|-------|
@@ -462,7 +464,7 @@ Volumes: `api-data` → SQLite file.
 
 ---
 
-## 16. Implementation phases (handoff checklist)
+## 🗺️ 16. Implementation phases (handoff checklist)
 
 ### Phase 0 — Skeleton
 - [ ] monorepo folders + package.json each
@@ -503,7 +505,7 @@ Volumes: `api-data` → SQLite file.
 
 ---
 
-## 17. Test plan (minimal)
+## 🧪 17. Test plan (minimal)
 
 1. **API:** create address → ingest fixture.eml → list contains subject  
 2. **TTL:** set `INBOX_TTL_SEC=2` → message disappears after sweep  
@@ -515,7 +517,7 @@ Ship one script: `api/scripts/smoke.mjs`.
 
 ---
 
-## 18. Risks & mitigations
+## ⚠️ 18. Risks & mitigations
 
 | Risk | Mitigation |
 |------|------------|
@@ -528,7 +530,7 @@ Ship one script: `api/scripts/smoke.mjs`.
 
 ---
 
-## 19. Copy-paste agent brief (other project)
+## 📋 19. Copy-paste agent brief (other project)
 
 ```
 Implement TMail per PRD.md v2.0.
@@ -544,7 +546,7 @@ Path layout as PRD §5. Ship docker-compose + smoke script.
 
 ---
 
-## 20. Open decisions (defaults applied)
+## 📝 20. Open decisions (defaults applied)
 
 | Topic | Default in this PRD |
 |-------|---------------------|
@@ -559,7 +561,7 @@ Owner can flip defaults by editing §20 before coding.
 
 ---
 
-## Changelog
+## 📝 Changelog
 
 - **v2.0** — User stack lock + improvisasi (SSE-first, SQLite single-writer, token inbox, ingest secret, no big UI lib). Handoff-ready.
 - **v1.0** — Exploratory multi-option PRD (superseded).

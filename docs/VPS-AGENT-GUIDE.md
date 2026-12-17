@@ -1,8 +1,8 @@
-# TMail VPS — panduan agent (copy-paste)
+# 🛠️ TMail VPS — panduan agent (copy-paste)
 
 Self-contained. Agent lain bisa connect + operate tanpa chat history.
 
-## Target
+## 📦 Target
 
 | Item | Value |
 |------|--------|
@@ -13,7 +13,7 @@ Self-contained. Agent lain bisa connect + operate tanpa chat history.
 | Domain contoh | `example.com` |
 | Local repo | folder repo ini di mesin kamu |
 
-## PM2 processes
+## 📦 PM2 processes
 
 | Name | Port | Role |
 |------|------|------|
@@ -21,7 +21,7 @@ Self-contained. Agent lain bisa connect + operate tanpa chat history.
 | `tmail-web` | `3173` | static SvelteKit (`serve -s build`) |
 | `tmail-smtp` | `25` | inbound SMTP → `/internal/ingest` |
 
-## Secrets (server only)
+## 🔐 Secrets (server only)
 
 File: `/srv/tmail/.env`
 
@@ -57,7 +57,7 @@ grep -E '^(ADMIN_KEY|ADMIN_MAX_FAILS|ADMIN_BAN_TTL_SEC)=' .env
 EOF
 ```
 
-## First connect checklist (agent)
+## 🚀 First connect checklist (agent)
 
 1. SSH works: `ssh your-vps 'hostname; pm2 status'`
 2. Health: `curl -sS http://127.0.0.1:3100/health` → `ok: true`
@@ -72,7 +72,7 @@ curl -sS -H 'x-admin-key: change-me-admin-key' http://127.0.0.1:3100/api/admin/m
 5. Public UI: `http://203.0.113.10:3173/` atau `https://example.com/`
 6. Admin UI: `…/admin` — paste `ADMIN_KEY`
 
-## Deploy dari Windows (git-bash)
+## 🚢 Deploy dari Windows (git-bash)
 
 ```bash
 bash deploy/deploy-vps.sh
@@ -93,7 +93,7 @@ SMTP tidak di-restart otomatis deploy script — restart manual kalau `smtp/` be
 ssh your-vps 'pm2 restart tmail-smtp'
 ```
 
-## Admin lockout (salah 3×)
+## 🔐 Admin lockout (salah 3×)
 
 - Header auth: `x-admin-key: <ADMIN_KEY>`
 - Setiap request admin route cek ban dulu.
@@ -112,7 +112,7 @@ ssh your-vps 'redis-cli KEYS "admin:*" ; redis-cli DEL admin:ban:CLIENT_IP admin
 # memory-only ban: pm2 restart tmail-api
 ```
 
-## Multi-domain model (penting)
+## 🌐 Multi-domain model (penting)
 
 | Peran | Domain | DNS |
 |-------|--------|-----|
@@ -178,7 +178,7 @@ dig +short MX example-extra.com           # 10 mail.example.com.  (atau mail.exa
 
 Optional env: `MAIL_HOSTNAME=mail.example.com` di `/srv/tmail/.env` (guide admin pakai shared host).
 
-## Inbound SMTP
+## 🌐 Inbound SMTP
 
 Tanpa `tmail-smtp` di `:25` → 0 mail meski MX benar.
 
@@ -191,7 +191,7 @@ pm2 save
 ss -tlnp | grep :25
 ```
 
-## Nginx + SSL
+## 🌐 Nginx + SSL
 
 Template: `deploy/nginx-example.com.conf`
 
@@ -208,7 +208,7 @@ sudo certbot --nginx -d example.com -d www.example.com --redirect
 pm2 restart tmail-api
 ```
 
-## Layout remote
+## 📁 Layout remote
 
 ```
 /srv/tmail/
@@ -221,7 +221,7 @@ pm2 restart tmail-api
   deploy/
 ```
 
-## Verify matrix
+## 🧪 Verify matrix
 
 ```bash
 ssh your-vps 'pm2 status; curl -sS localhost:3100/health; ss -tlnp | grep -E ":25|:3100|:3173"'
@@ -231,7 +231,7 @@ curl -sS -H 'x-admin-key: change-me-admin-key' http://203.0.113.10:3100/api/admi
 # wrong key x3 from same IP → 403 ip_banned (jangan test dari IP prod yang dipakai admin live tanpa unban plan)
 ```
 
-## Pitfalls agent
+## 🛠️ Pitfalls agent
 
 | Issue | Fix |
 |-------|-----|
@@ -243,7 +243,7 @@ curl -sS -H 'x-admin-key: change-me-admin-key' http://203.0.113.10:3100/api/admi
 | ban self testing | unban redis keys / restart api |
 | Windows no rsync | use `deploy/deploy-vps.sh` tar\|ssh |
 
-## Related files in repo
+## 📚 Related files in repo
 
 - `deploy/deploy-vps.sh` — main ship
 - `deploy/env.production.example` — first-boot template
