@@ -17,7 +17,7 @@
     "fastify": "^5.2.1",
     "ioredis": "^5.4.2",
     "mailparser": "^3.7.2",
-    "sanitize-html": "^2.14.0"
+    "sanitize-html": "^2.18.1"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.12",
